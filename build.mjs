@@ -141,7 +141,7 @@ for (const slug of books) {
       VOL: esc(book.volume || "卷 一"),
       CHAPTER_LABEL: `第 ${Array.from("第" + cnNum(ch.no) + "章").slice(1, -1).join(" ")} 章`,
       CHAPTER_TITLE: esc(ch.meta.title || ""),
-      META: `约 ${ch.chars} 字</span><span>${ch.figures} 图</span><span>${esc(ch.meta.date || "")}`,
+      META: `约 ${ch.chars} 字</span><span>${ch.figures} 图`,
       PROGRESS: Math.round((ch.no / total) * 100) + "%",
       TREE: treeFor(ch.no),
       TREE_FOOT: treeFoot,
