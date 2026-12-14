@@ -45,7 +45,7 @@ function parseChapter(file) {
       figures++;
       const cap = fig[3].trim().replace(/\n/g, " ");
       html.push(
-        `<figure>\n          <img src="${fig[2]}" alt="${esc(fig[1])}">\n` +
+        `<figure>\n          <a class="zoom" href="${fig[2]}" title="点击看原图"><img src="${fig[2]}" alt="${esc(fig[1])}"></a>\n` +
         (cap ? `          <figcaption><b>图 ${figures}</b>${esc(cap)}</figcaption>\n` : "") +
         `        </figure>`
       );
