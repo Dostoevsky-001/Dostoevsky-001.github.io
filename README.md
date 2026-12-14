@@ -1,6 +1,6 @@
 # 小说站 · Dostoevsky-001
 
-零依赖静态站，正文写 Markdown，`node build.mjs` 生成 `docs/`，GitHub Pages 直接吃 `docs/`。
+零依赖静态站，正文写 Markdown，`node build.mjs` 直接生成到仓库根目录，GitHub Pages 当静态文件服务。
 站点地址：https://dostoevsky-001.github.io/
 
 ## 目录
@@ -12,8 +12,15 @@ src/templates/shelf.html     书架首页
 src/novels/da-ruan/book.json 书目设置（书名、简介、卷名、计划章数）
 src/novels/da-ruan/01.md     正文（一章一个文件，文件名即章号）
 src/novels/da-ruan/images/   本章配图
-docs/                        生成结果，不要手改
+
+index.html                   生成物：书架（根域名首页）
+<slug>/index.html            生成物：该书的目录页
+<slug>/NN.html               生成物：章节页
+<slug>/images/               生成物：图片副本
+.nojekyll                    生成物：关掉 Jekyll，静态文件原样发出
 ```
+
+生成物都在根目录，**不要手改**，每次 `node build.mjs` 会重写。
 
 ## 加一章
 
@@ -48,7 +55,8 @@ node build.mjs
 git add -A && git commit -m "第二章 天命人" && git push
 ```
 
-首次部署需要在仓库 Settings → Pages → Source 选 **Deploy from a branch**，Branch 选 `main`、目录选 **/docs**。
+首次部署：仓库 Settings → Pages → Source 选 **Deploy from a branch**，Branch 选 `main`、目录选 **/(root)**。
+（当前已是这个配置，推完自动重建，不用再动。）
 
 ## 加一本新书
 

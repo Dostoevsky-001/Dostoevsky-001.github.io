@@ -1,4 +1,4 @@
-// 零依赖静态生成器：src/novels/<slug>/*.md -> docs/
+// 零依赖静态生成器：src/novels/<slug>/*.md -> 站点根目录
 // 用法：node build.mjs
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, rmSync, existsSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, "src");
-const OUT = join(ROOT, "docs");
+const OUT = ROOT;
 const NOVELS = join(SRC, "novels");
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -73,10 +73,12 @@ function fill(t, vars) {
   return t.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ""));
 }
 
-rmSync(OUT, { recursive: true, force: true });
-mkdirSync(OUT, { recursive: true });
-
+// 只清理生成物，不碰 src/ 与脚本本身
 const books = readdirSync(NOVELS).filter((d) => existsSync(join(NOVELS, d, "book.json")));
+for (const slug of books) rmSync(join(ROOT, slug), { recursive: true, force: true });
+rmSync(join(ROOT, "index.html"), { force: true });
+writeFileSync(join(ROOT, ".nojekyll"), "");
+
 const shelf = [];
 
 for (const slug of books) {
@@ -198,4 +200,4 @@ writeFileSync(
   })
 );
 
-console.log(`built ${books.length} book(s), ${shelf.map((b) => b.written).join("+")} chapter(s) -> docs/`);
+console.log(`built ${books.length} book(s), ${shelf.map((b) => b.written).join("+")} chapter(s) -> site root`);
