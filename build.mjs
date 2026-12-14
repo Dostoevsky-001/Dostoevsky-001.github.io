@@ -56,10 +56,12 @@ function parseChapter(file) {
       continue;
     }
     if (b.startsWith(">> ")) {
+      plain += b;
       html.push(`        <p class="epigraph">${esc(b.slice(3).trim())}</p>`);
       continue;
     }
     if (b.startsWith("> ")) {
+      plain += b;
       html.push(`        <p class="turn">${esc(b.slice(2).trim())}</p>`);
       continue;
     }
@@ -143,7 +145,7 @@ for (const slug of books) {
       PROGRESS: Math.round((ch.no / total) * 100) + "%",
       TREE: treeFor(ch.no),
       TREE_FOOT: treeFoot,
-      BODY: ch.bodyHtml.replace(/<p>/, '<p class="opening">'),
+      BODY: ch.meta.nocap ? ch.bodyHtml : ch.bodyHtml.replace(/<p>/, '<p class="opening">'),
       PREV: prevHtml,
       NEXT: nextHtml,
       TOC_HREF: "index.html",
