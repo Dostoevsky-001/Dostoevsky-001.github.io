@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 十 一 章 自愿离职 · 我与大软二三事</title>
+<style>
+  :root{
+    --serif: "STSong", "STSongti-SC", "Songti SC", "SimSun", Georgia, serif;
+    --kai: "STKaiti", "KaiTi", "Kaiti SC", serif;
+    --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --paper: #f7f3ea;
+    --ink: #2a2620;
+    --ink-soft: #6b6357;
+    --ink-faint: #9d9486;
+    --rule: #ded4c1;
+    --accent: #8a6a3c;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#e9e4d8;font-family:var(--serif);color:var(--ink)}
+  a{color:inherit}
+
+  .bar{position:fixed;top:0;left:0;right:0;height:2px;background:#d9d0be;z-index:30}
+  .bar i{display:block;height:100%;width:55%;background:var(--accent)}
+
+  .sheet{max-width:1120px;margin:0 auto;background:var(--paper);min-height:100vh;
+    box-shadow:0 0 0 1px rgba(0,0,0,.04), 0 30px 80px rgba(60,50,30,.16)}
+  .spread{display:grid;grid-template-columns:212px minmax(0,1fr)}
+
+  .tree{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;
+    padding:60px 16px 44px;border-right:1px solid var(--rule)}
+  .tree::-webkit-scrollbar{width:4px}
+  .tree::-webkit-scrollbar-thumb{background:#d8cdb8;border-radius:2px}
+  .tree .vol{font-family:var(--kai);font-size:12.5px;letter-spacing:.28em;color:var(--ink-faint);
+    padding-left:10px;margin-bottom:16px}
+  .tree ol{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:13px}
+  .tree li{margin:1px 0}
+  .tree li a,.tree li .row{display:flex;gap:9px;padding:7px 10px;border-radius:4px;
+    text-decoration:none;color:var(--ink-soft);line-height:1.5;transition:background .15s,color .15s}
+  .tree li a:hover{background:#efe8db;color:var(--ink)}
+  .tree .n{font-variant-numeric:tabular-nums;font-size:11px;color:#b9ae99;padding-top:2px;letter-spacing:.02em}
+  .tree li.on a{background:#efe6d6;color:var(--accent);font-weight:600}
+  .tree li.on .n{color:var(--accent);opacity:.8}
+  .tree li.pending .row{color:#a89e8c}
+  .tree li.pending .n{color:#cfc6b4}
+  .tree .dash{flex:1;height:1px;margin-top:11px;
+    background:repeating-linear-gradient(to right,#ddd3c0 0 2px,transparent 2px 5px)}
+  .tree-foot{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;color:#b5ab98;
+    padding:18px 10px 0;border-top:1px solid var(--rule);margin-top:18px;line-height:1.9}
+
+  .masthead{max-width:648px;margin:0 auto;padding:64px 26px 0;text-align:center}
+  .masthead .book{font-family:var(--kai);font-size:15px;letter-spacing:.4em;color:var(--ink-soft);text-indent:.4em;
+    text-decoration:none;display:inline-block}
+  .masthead .book:hover{color:var(--accent)}
+  .masthead .orn{margin:26px auto 0;width:120px;height:1px;background:var(--rule);position:relative}
+  .masthead .orn::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-size:7px;color:var(--accent);background:var(--paper);padding:0 8px}
+  .chap-no{font-size:13px;letter-spacing:.5em;color:var(--ink-faint);margin:38px 0 14px;text-indent:.5em}
+  .chap-title{font-size:32px;font-weight:600;letter-spacing:.08em;margin:0 0 22px;line-height:1.4}
+  .chap-meta{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--ink-faint);
+    display:flex;justify-content:center;gap:14px;margin-bottom:44px}
+  .chap-meta span{position:relative}
+  .chap-meta span+span::before{content:"";position:absolute;left:-8px;top:50%;width:2px;height:2px;
+    background:var(--ink-faint);border-radius:50%;transform:translateY(-50%)}
+
+  .text{max-width:648px;margin:0 auto;padding:0 26px 40px;font-size:17.5px;line-height:2.18;
+    letter-spacing:.015em;text-align:justify}
+  .text p{margin:0 0 1.15em;text-indent:2em}
+  .text p.opening{text-indent:0}
+  .text p.opening::first-letter{float:left;font-size:3.05em;line-height:.94;padding:.08em .16em 0 0;
+    color:var(--accent);font-weight:600}
+  .text .turn{text-indent:0;text-align:right;color:var(--ink-soft);font-family:var(--kai);font-size:16.5px;
+    letter-spacing:.06em;margin-top:2em}
+  .text .epigraph{text-indent:0;text-align:center;font-family:var(--kai);font-size:14px;
+    color:var(--ink-faint);letter-spacing:.14em;margin:0 0 2.6em;
+    padding-bottom:1.4em;border-bottom:1px solid var(--rule)}
+
+  figure{margin:2.7em 0 1.1em}
+  figure .zoom{display:block;cursor:zoom-in}
+  figure img{width:100%;display:block;mix-blend-mode:multiply}
+  figcaption{font-family:var(--kai);font-size:14px;line-height:1.95;color:#7c7161;
+    margin-top:12px;text-align:center;letter-spacing:.03em}
+  figcaption b{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--accent);
+    letter-spacing:.12em;margin-right:8px;vertical-align:1px}
+
+  .end{max-width:648px;margin:0 auto;padding:0 26px 26px;text-align:center}
+  .end .mark{font-size:13px;color:var(--accent);letter-spacing:1em;text-indent:1em;margin:34px 0 0}
+  .pager{max-width:648px;margin:34px auto 0;padding:26px 26px 70px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:12.5px;color:var(--ink-faint)}
+  .pager a{text-decoration:none;color:var(--ink-soft);letter-spacing:.04em}
+  .pager a:hover{color:var(--accent)}
+  .pager .off{color:#c3baa8}
+  .pager .mid{font-family:var(--kai);letter-spacing:.3em;font-size:12.5px;color:var(--ink-faint);text-decoration:none}
+  .pager .mid:hover{color:var(--accent)}
+  .colophon{max-width:648px;margin:0 auto;padding:0 26px 56px;text-align:center;
+    font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:#b3a998}
+
+  @media (max-width:1000px){
+    .spread{grid-template-columns:1fr}
+    .tree{display:none}
+  }
+  @media (max-width:640px){
+    .chap-title{font-size:26px}
+    .text{font-size:16.5px;line-height:2.05}
+    .masthead{padding-top:44px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><i></i></div>
+
+<div class="sheet">
+<div class="spread">
+
+  <aside class="tree">
+    <div class="vol">卷 一</div>
+    <ol>
+      <li><a href="01.html"><span class="n">01</span>菊花平台</a></li>
+      <li><a href="02.html"><span class="n">02</span>草台班子</a></li>
+      <li><a href="03.html"><span class="n">03</span>菊花宝典</a></li>
+      <li><a href="04.html"><span class="n">04</span>群演出场</a></li>
+      <li><a href="05.html"><span class="n">05</span>白手套</a></li>
+      <li><a href="06.html"><span class="n">06</span>钦定活佛</a></li>
+      <li><a href="07.html"><span class="n">07</span>硬饭软吃</a></li>
+      <li><a href="08.html"><span class="n">08</span>始祖病毒</a></li>
+      <li><a href="09.html"><span class="n">09</span>三英论自如</a></li>
+      <li><a href="10.html"><span class="n">10</span>都是交易</a></li>
+      <li class="on"><a href="11.html"><span class="n">11</span>自愿离职</a></li>
+      <li class="pending"><span class="row"><span class="n">12</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">13</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">14</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">15</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">16</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">17</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">18</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">19</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">20</span><span class="dash"></span></span></li>
+    </ol>
+    <div class="tree-foot">已写 11 / 20 章<br>约 8,601 字</div>
+  </aside>
+
+  <main>
+    <header class="masthead">
+      <a class="book" href="../index.html">我与大软二三事</a>
+      <div class="orn"></div>
+      <div class="chap-no">第 十 一 章</div>
+      <h1 class="chap-title">自愿离职</h1>
+      <div class="chap-meta"><span>约 849 字</span><span>1 图</span></div>
+    </header>
+
+    <div class="text">
+        <p class="epigraph">看到大软在改合同，临时加更一期，聊一聊上次改合同的事儿，本篇没有接着上一回，见谅。</p>
+
+        <p>上次改合同的事儿也是众说纷纭，我也不清楚全貌，多方各执一词，我就说我了解到的。北京其实和绵阳一直在争夺大硬的直接控制权，因为大硬所有的经费都是北京给的，但是经营风险又在绵阳，而北京给的经费绵阳理论上留不下一分钱。当然绵阳也不图钱，图的是这个团队能出成绩，于是对马总软磨硬泡，想让他也跟着绵阳走，肯定给了马总一些好处，这些好处都是私下的，我没看到，就不瞎猜了。之前不是说马总想要自如型人才么，马总最欣赏王自如的一句话就是：“被包养了就不要谈人格独立。”所以明面上还是跟着北京走。</p>
+
+        <p>北京既然不想绵阳插手大硬，就干脆成立一个项目公司，取名“大软”，要求全部员工“主动”离职大硬，再立马入职“大软”，我看你绵阳怎么办！（据说这个 idea 还是马总想的）</p>
+
+        <p>精彩的来了！绵阳一听这还得了，立马派出大硬的时任总经理——硬总，以开 x 会为由，把大硬召集起来，告诉大家可以选择不离职的，大硬有能力养活这个团队。而新成立的“大软”董事长——油头粉面凯子哥（区分北京老凯子）直接被拒绝参会，双方直接剑拔弩张，以 x 会为前沿阵地，开始抢人大作战！</p>
+
+<figure>
+          <a class="zoom" href="images/11-a.jpg" title="点击看原图"><img src="images/11-a.jpg" alt="分中心招聘条件"></a>
+          <figcaption><b>图 1</b>北京分中心与成都分中心的招聘条件（暂行）。年龄卡 35、带头人卡 40，学历卡双一流和世界前 300，CAE 经验要满 3 年——门槛写得这么细，是为了证明进来的每个人都是“自愿”的。</figcaption>
+        </figure>
+
+        <p>这个时候我们的马总在干嘛呢？被软 j 在了北京！</p>
+
+        <p>“大软”的董事会包括北京老凯子，阿绿，金三胖（总经理），财务姐以及油头粉面凯子哥（董事长）。发现没，马总被玩出局了，这就是大软版杯酒释兵权！这个金三胖就是得位不正的赵匡胤，马总这个时候就是被夺权的孤儿寡母，这个金三胖最可恨的就是还在那儿演，说什么陈桥兵变和黄袍加身都是老凯子和阿绿的意思，自己和马总还是好兄弟，不过马总必须在他眼皮子底下，不能和大硬其他员工有接触。这个金三胖干过的脏事我会回头一个一个说，什么贪 w 装修款，乱搞男女关系，泄密等等。</p>
+
+        <p>全体签合同被定在了一个周五，所有人会被要求必须先签署自愿离职书，其中也有一些人提出了异议，但是都被北京记录在案，一年之内被相继恶心出局，方法包括但不限于待岗、降薪等。这个周五的前夕，其实是有人接近马总的，他们建议直接起义，拒绝签字，除非解决马总的职位问题以及大家的职业保障。他们怎么谈的我不得而知，只知道最后全公司都签了字，除了马总，是的，你没看错，只有马总留在了绵阳，其他人都被迫签了离职信，然后入职新公司。</p>
+
+        <p class="turn">欲知后事如何，请听下回分解！</p>
+    </div>
+
+    <div class="end"><div class="mark">※</div></div>
+
+    <nav class="pager">
+      <a href="10.html">← 第十章</a>
+      <a class="mid" href="index.html">目 录</a>
+      <span class="off">下一章 待写</span>
+    </nav>
+
+    <div class="colophon">《我与大软二三事》 · 卷 一</div>
+  </main>
+
+</div>
+</div>
+</body>
+</html>
