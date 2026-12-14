@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 五 章 白手套 · 我与大软二三事</title>
+<style>
+  :root{
+    --serif: "STSong", "STSongti-SC", "Songti SC", "SimSun", Georgia, serif;
+    --kai: "STKaiti", "KaiTi", "Kaiti SC", serif;
+    --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --paper: #f7f3ea;
+    --ink: #2a2620;
+    --ink-soft: #6b6357;
+    --ink-faint: #9d9486;
+    --rule: #ded4c1;
+    --accent: #8a6a3c;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#e9e4d8;font-family:var(--serif);color:var(--ink)}
+  a{color:inherit}
+
+  .bar{position:fixed;top:0;left:0;right:0;height:2px;background:#d9d0be;z-index:30}
+  .bar i{display:block;height:100%;width:25%;background:var(--accent)}
+
+  .sheet{max-width:1120px;margin:0 auto;background:var(--paper);min-height:100vh;
+    box-shadow:0 0 0 1px rgba(0,0,0,.04), 0 30px 80px rgba(60,50,30,.16)}
+  .spread{display:grid;grid-template-columns:212px minmax(0,1fr)}
+
+  .tree{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;
+    padding:60px 16px 44px;border-right:1px solid var(--rule)}
+  .tree::-webkit-scrollbar{width:4px}
+  .tree::-webkit-scrollbar-thumb{background:#d8cdb8;border-radius:2px}
+  .tree .vol{font-family:var(--kai);font-size:12.5px;letter-spacing:.28em;color:var(--ink-faint);
+    padding-left:10px;margin-bottom:16px}
+  .tree ol{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:13px}
+  .tree li{margin:1px 0}
+  .tree li a,.tree li .row{display:flex;gap:9px;padding:7px 10px;border-radius:4px;
+    text-decoration:none;color:var(--ink-soft);line-height:1.5;transition:background .15s,color .15s}
+  .tree li a:hover{background:#efe8db;color:var(--ink)}
+  .tree .n{font-variant-numeric:tabular-nums;font-size:11px;color:#b9ae99;padding-top:2px;letter-spacing:.02em}
+  .tree li.on a{background:#efe6d6;color:var(--accent);font-weight:600}
+  .tree li.on .n{color:var(--accent);opacity:.8}
+  .tree li.pending .row{color:#a89e8c}
+  .tree li.pending .n{color:#cfc6b4}
+  .tree .dash{flex:1;height:1px;margin-top:11px;
+    background:repeating-linear-gradient(to right,#ddd3c0 0 2px,transparent 2px 5px)}
+  .tree-foot{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;color:#b5ab98;
+    padding:18px 10px 0;border-top:1px solid var(--rule);margin-top:18px;line-height:1.9}
+
+  .masthead{max-width:648px;margin:0 auto;padding:64px 26px 0;text-align:center}
+  .masthead .book{font-family:var(--kai);font-size:15px;letter-spacing:.4em;color:var(--ink-soft);text-indent:.4em;
+    text-decoration:none;display:inline-block}
+  .masthead .book:hover{color:var(--accent)}
+  .masthead .orn{margin:26px auto 0;width:120px;height:1px;background:var(--rule);position:relative}
+  .masthead .orn::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-size:7px;color:var(--accent);background:var(--paper);padding:0 8px}
+  .chap-no{font-size:13px;letter-spacing:.5em;color:var(--ink-faint);margin:38px 0 14px;text-indent:.5em}
+  .chap-title{font-size:32px;font-weight:600;letter-spacing:.08em;margin:0 0 22px;line-height:1.4}
+  .chap-meta{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--ink-faint);
+    display:flex;justify-content:center;gap:14px;margin-bottom:44px}
+  .chap-meta span{position:relative}
+  .chap-meta span+span::before{content:"";position:absolute;left:-8px;top:50%;width:2px;height:2px;
+    background:var(--ink-faint);border-radius:50%;transform:translateY(-50%)}
+
+  .text{max-width:648px;margin:0 auto;padding:0 26px 40px;font-size:17.5px;line-height:2.18;
+    letter-spacing:.015em;text-align:justify}
+  .text p{margin:0 0 1.15em;text-indent:2em}
+  .text p.opening{text-indent:0}
+  .text p.opening::first-letter{float:left;font-size:3.05em;line-height:.94;padding:.08em .16em 0 0;
+    color:var(--accent);font-weight:600}
+  .text .turn{text-indent:0;text-align:right;color:var(--ink-soft);font-family:var(--kai);font-size:16.5px;
+    letter-spacing:.06em;margin-top:2em}
+
+  figure{margin:2.7em 0 1.1em}
+  figure .zoom{display:block;cursor:zoom-in}
+  figure img{width:100%;display:block;mix-blend-mode:multiply}
+  figcaption{font-family:var(--kai);font-size:14px;line-height:1.95;color:#7c7161;
+    margin-top:12px;text-align:center;letter-spacing:.03em}
+  figcaption b{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--accent);
+    letter-spacing:.12em;margin-right:8px;vertical-align:1px}
+
+  .end{max-width:648px;margin:0 auto;padding:0 26px 26px;text-align:center}
+  .end .mark{font-size:13px;color:var(--accent);letter-spacing:1em;text-indent:1em;margin:34px 0 0}
+  .pager{max-width:648px;margin:34px auto 0;padding:26px 26px 70px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:12.5px;color:var(--ink-faint)}
+  .pager a{text-decoration:none;color:var(--ink-soft);letter-spacing:.04em}
+  .pager a:hover{color:var(--accent)}
+  .pager .off{color:#c3baa8}
+  .pager .mid{font-family:var(--kai);letter-spacing:.3em;font-size:12.5px;color:var(--ink-faint);text-decoration:none}
+  .pager .mid:hover{color:var(--accent)}
+  .colophon{max-width:648px;margin:0 auto;padding:0 26px 56px;text-align:center;
+    font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:#b3a998}
+
+  @media (max-width:1000px){
+    .spread{grid-template-columns:1fr}
+    .tree{display:none}
+  }
+  @media (max-width:640px){
+    .chap-title{font-size:26px}
+    .text{font-size:16.5px;line-height:2.05}
+    .masthead{padding-top:44px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><i></i></div>
+
+<div class="sheet">
+<div class="spread">
+
+  <aside class="tree">
+    <div class="vol">卷 一</div>
+    <ol>
+      <li><a href="01.html"><span class="n">01</span>菊花平台</a></li>
+      <li><a href="02.html"><span class="n">02</span>草台班子</a></li>
+      <li><a href="03.html"><span class="n">03</span>菊花宝典</a></li>
+      <li><a href="04.html"><span class="n">04</span>群演出场</a></li>
+      <li class="on"><a href="05.html"><span class="n">05</span>白手套</a></li>
+      <li class="pending"><span class="row"><span class="n">06</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">07</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">08</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">09</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">10</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">11</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">12</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">13</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">14</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">15</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">16</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">17</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">18</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">19</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">20</span><span class="dash"></span></span></li>
+    </ol>
+    <div class="tree-foot">已写 5 / 20 章<br>约 3,765 字</div>
+  </aside>
+
+  <main>
+    <header class="masthead">
+      <a class="book" href="../index.html">我与大软二三事</a>
+      <div class="orn"></div>
+      <div class="chap-no">第 五 章</div>
+      <h1 class="chap-title">白手套</h1>
+      <div class="chap-meta"><span>约 823 字</span><span>1 图</span><span>2026-12-14</span></div>
+    </header>
+
+    <div class="text">
+        <p class="opening">书接上回，《喷气管子项目》给局座提供了使用菊花平台搞事情的新思路，同时也让大硬团队开始沦为软件中心的白手套。从此以后，大软就奠定了半殖民地半封建的定位基调：半殖民指的是软件中心不想做的研发工作直接甩给大硬做，半封建指的是代替软件中心去给用户做支持。</p>
+
+        <p>这里多说一句，在殖民方面，软件中心甚至有“没关系，不会做的打包成任务发给大硬让他们去做”的行为；在封建方面，软件中心直接对客户宣称“大硬是我们的三级单位”，可见软件中心有没有把大硬团队当人看，当然，对外还是宣称所谓的“战略协作”。你当主席，我挑大粪，都是为人民服务，我们都有美好的未来~</p>
+
+        <p>有了稳定的脏活儿可以干，大硬团队也进入稳步发展期，大硬的领导 F4——马总、腐乳、闪电、怪鸽也基本装备成型，开始各自的输出。马总统领全局，腐乳负责舔马总以及骂同事，闪电负责技术，怪鸽负责 BM 以及项目等事宜。</p>
+
+        <p>图一为腐乳伸着乌龟头看同事写代码；图二为闪电带领技术研讨会。</p>
+
+<figure>
+          <a class="zoom" href="images/05-b.jpg" title="点击看原图"><img src="images/05-b.jpg" alt="闪电带领技术研讨会"></a>
+          <figcaption><b>图 2</b>技术研讨会。桌上三本日历挡着三张脸——保密工作做得比代码质量扎实。</figcaption>
+        </figure>
+
+        <p>这个时期，大硬稳步迈上百人团队规模，战斗力初现，尽管活儿基本没啥技术含量，但是团队的战斗力已经有一定的积累。就等着软件中心的求雨仪式了。而软件中心在《喷子管子项目》持续耗血之时，也上火的不行，亟待一场甘霖。</p>
+
+        <p>此时中美贸易战打的如火如荼，宫里的王爷们决定拨一些资源发展自研 CAE 软件，至少在啪啪啪领域能完全替代。</p>
+
+        <p>啪啪啪毕竟是大事，必须掌握在自己手，想什么时候啪，用什么姿势啪，用什么设备啪，啪多久，都得自己说了算！</p>
+
+        <p>但是这个软件的研发交给哪个单位呢？国内的自研 CAE 遍地开花，各个都吹得天花烂坠，败絮其中的恐怕占大部分。各个啪啪啪单位也都有自己的程序，大部分都是基于某商软的二次开发，比如成都大鸟飞飞单位就主要是基于 NASTRAN 二次开发用的多。</p>
+
+        <p>任何一家啪啪啪单位都想牵头研发这个 CAE 软件，也都有一定的代码沉淀，都不想基于别人的架构开发或重构，更都不想把自己的代码交出去给别人做嫁衣。</p>
+
+        <p>宫里的王爷咱不认识，也了解不到详情，只知道结果是宫里管这个的王爷，以节俭著称的爱新觉罗-克敌把这个重任交给了局座，号称一章项目。哦对了，这位克敌王爷进宫之前也在二踢脚单位干过活。</p>
+
+        <p>风雨欲来！项目的敲定注定了后来的血雨腥风！局座如何提臀迎众基？马总如何带领大硬团队夹缝求生？</p>
+
+        <p class="turn">且听下回分解。</p>
+    </div>
+
+    <div class="end"><div class="mark">※</div></div>
+
+    <nav class="pager">
+      <a href="04.html">← 第四章</a>
+      <a class="mid" href="index.html">目 录</a>
+      <span class="off">下一章 待写</span>
+    </nav>
+
+    <div class="colophon">《我与大软二三事》 · 卷 一</div>
+  </main>
+
+</div>
+</div>
+</body>
+</html>

@@ -43,10 +43,14 @@ function parseChapter(file) {
     const fig = b.match(/^!\[([^\]]*)\]\(([^)]+)\)\n?([\s\S]*)$/);
     if (fig) {
       figures++;
+      // 支持 ![alt](路径 "2") 显式指定图号，正文写「图二」而图序缺号时用
+      const spec = fig[2].match(/^(\S+)(?:\s+"?(\d+)"?)?$/);
+      const src = spec ? spec[1] : fig[2];
+      const label = spec && spec[2] ? spec[2] : String(figures);
       const cap = fig[3].trim().replace(/\n/g, " ");
       html.push(
-        `<figure>\n          <a class="zoom" href="${fig[2]}" title="点击看原图"><img src="${fig[2]}" alt="${esc(fig[1])}"></a>\n` +
-        (cap ? `          <figcaption><b>图 ${figures}</b>${esc(cap)}</figcaption>\n` : "") +
+        `<figure>\n          <a class="zoom" href="${src}" title="点击看原图"><img src="${src}" alt="${esc(fig[1])}"></a>\n` +
+        (cap ? `          <figcaption><b>图 ${label}</b>${esc(cap)}</figcaption>\n` : "") +
         `        </figure>`
       );
       continue;
