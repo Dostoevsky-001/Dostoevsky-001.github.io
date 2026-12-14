@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 六 章 钦定活佛 · 我与大软二三事</title>
+<style>
+  :root{
+    --serif: "STSong", "STSongti-SC", "Songti SC", "SimSun", Georgia, serif;
+    --kai: "STKaiti", "KaiTi", "Kaiti SC", serif;
+    --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --paper: #f7f3ea;
+    --ink: #2a2620;
+    --ink-soft: #6b6357;
+    --ink-faint: #9d9486;
+    --rule: #ded4c1;
+    --accent: #8a6a3c;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#e9e4d8;font-family:var(--serif);color:var(--ink)}
+  a{color:inherit}
+
+  .bar{position:fixed;top:0;left:0;right:0;height:2px;background:#d9d0be;z-index:30}
+  .bar i{display:block;height:100%;width:30%;background:var(--accent)}
+
+  .sheet{max-width:1120px;margin:0 auto;background:var(--paper);min-height:100vh;
+    box-shadow:0 0 0 1px rgba(0,0,0,.04), 0 30px 80px rgba(60,50,30,.16)}
+  .spread{display:grid;grid-template-columns:212px minmax(0,1fr)}
+
+  .tree{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;
+    padding:60px 16px 44px;border-right:1px solid var(--rule)}
+  .tree::-webkit-scrollbar{width:4px}
+  .tree::-webkit-scrollbar-thumb{background:#d8cdb8;border-radius:2px}
+  .tree .vol{font-family:var(--kai);font-size:12.5px;letter-spacing:.28em;color:var(--ink-faint);
+    padding-left:10px;margin-bottom:16px}
+  .tree ol{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:13px}
+  .tree li{margin:1px 0}
+  .tree li a,.tree li .row{display:flex;gap:9px;padding:7px 10px;border-radius:4px;
+    text-decoration:none;color:var(--ink-soft);line-height:1.5;transition:background .15s,color .15s}
+  .tree li a:hover{background:#efe8db;color:var(--ink)}
+  .tree .n{font-variant-numeric:tabular-nums;font-size:11px;color:#b9ae99;padding-top:2px;letter-spacing:.02em}
+  .tree li.on a{background:#efe6d6;color:var(--accent);font-weight:600}
+  .tree li.on .n{color:var(--accent);opacity:.8}
+  .tree li.pending .row{color:#a89e8c}
+  .tree li.pending .n{color:#cfc6b4}
+  .tree .dash{flex:1;height:1px;margin-top:11px;
+    background:repeating-linear-gradient(to right,#ddd3c0 0 2px,transparent 2px 5px)}
+  .tree-foot{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;color:#b5ab98;
+    padding:18px 10px 0;border-top:1px solid var(--rule);margin-top:18px;line-height:1.9}
+
+  .masthead{max-width:648px;margin:0 auto;padding:64px 26px 0;text-align:center}
+  .masthead .book{font-family:var(--kai);font-size:15px;letter-spacing:.4em;color:var(--ink-soft);text-indent:.4em;
+    text-decoration:none;display:inline-block}
+  .masthead .book:hover{color:var(--accent)}
+  .masthead .orn{margin:26px auto 0;width:120px;height:1px;background:var(--rule);position:relative}
+  .masthead .orn::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-size:7px;color:var(--accent);background:var(--paper);padding:0 8px}
+  .chap-no{font-size:13px;letter-spacing:.5em;color:var(--ink-faint);margin:38px 0 14px;text-indent:.5em}
+  .chap-title{font-size:32px;font-weight:600;letter-spacing:.08em;margin:0 0 22px;line-height:1.4}
+  .chap-meta{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--ink-faint);
+    display:flex;justify-content:center;gap:14px;margin-bottom:44px}
+  .chap-meta span{position:relative}
+  .chap-meta span+span::before{content:"";position:absolute;left:-8px;top:50%;width:2px;height:2px;
+    background:var(--ink-faint);border-radius:50%;transform:translateY(-50%)}
+
+  .text{max-width:648px;margin:0 auto;padding:0 26px 40px;font-size:17.5px;line-height:2.18;
+    letter-spacing:.015em;text-align:justify}
+  .text p{margin:0 0 1.15em;text-indent:2em}
+  .text p.opening{text-indent:0}
+  .text p.opening::first-letter{float:left;font-size:3.05em;line-height:.94;padding:.08em .16em 0 0;
+    color:var(--accent);font-weight:600}
+  .text .turn{text-indent:0;text-align:right;color:var(--ink-soft);font-family:var(--kai);font-size:16.5px;
+    letter-spacing:.06em;margin-top:2em}
+
+  figure{margin:2.7em 0 1.1em}
+  figure .zoom{display:block;cursor:zoom-in}
+  figure img{width:100%;display:block;mix-blend-mode:multiply}
+  figcaption{font-family:var(--kai);font-size:14px;line-height:1.95;color:#7c7161;
+    margin-top:12px;text-align:center;letter-spacing:.03em}
+  figcaption b{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--accent);
+    letter-spacing:.12em;margin-right:8px;vertical-align:1px}
+
+  .end{max-width:648px;margin:0 auto;padding:0 26px 26px;text-align:center}
+  .end .mark{font-size:13px;color:var(--accent);letter-spacing:1em;text-indent:1em;margin:34px 0 0}
+  .pager{max-width:648px;margin:34px auto 0;padding:26px 26px 70px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:12.5px;color:var(--ink-faint)}
+  .pager a{text-decoration:none;color:var(--ink-soft);letter-spacing:.04em}
+  .pager a:hover{color:var(--accent)}
+  .pager .off{color:#c3baa8}
+  .pager .mid{font-family:var(--kai);letter-spacing:.3em;font-size:12.5px;color:var(--ink-faint);text-decoration:none}
+  .pager .mid:hover{color:var(--accent)}
+  .colophon{max-width:648px;margin:0 auto;padding:0 26px 56px;text-align:center;
+    font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:#b3a998}
+
+  @media (max-width:1000px){
+    .spread{grid-template-columns:1fr}
+    .tree{display:none}
+  }
+  @media (max-width:640px){
+    .chap-title{font-size:26px}
+    .text{font-size:16.5px;line-height:2.05}
+    .masthead{padding-top:44px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><i></i></div>
+
+<div class="sheet">
+<div class="spread">
+
+  <aside class="tree">
+    <div class="vol">卷 一</div>
+    <ol>
+      <li><a href="01.html"><span class="n">01</span>菊花平台</a></li>
+      <li><a href="02.html"><span class="n">02</span>草台班子</a></li>
+      <li><a href="03.html"><span class="n">03</span>菊花宝典</a></li>
+      <li><a href="04.html"><span class="n">04</span>群演出场</a></li>
+      <li><a href="05.html"><span class="n">05</span>白手套</a></li>
+      <li class="on"><a href="06.html"><span class="n">06</span>钦定活佛</a></li>
+      <li class="pending"><span class="row"><span class="n">07</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">08</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">09</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">10</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">11</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">12</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">13</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">14</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">15</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">16</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">17</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">18</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">19</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">20</span><span class="dash"></span></span></li>
+    </ol>
+    <div class="tree-foot">已写 6 / 20 章<br>约 4,559 字</div>
+  </aside>
+
+  <main>
+    <header class="masthead">
+      <a class="book" href="../index.html">我与大软二三事</a>
+      <div class="orn"></div>
+      <div class="chap-no">第 六 章</div>
+      <h1 class="chap-title">钦定活佛</h1>
+      <div class="chap-meta"><span>约 794 字</span><span>2 图</span><span>2026-12-14</span></div>
+    </header>
+
+    <div class="text">
+        <p class="opening">书接上回，宫里的王爷准备把自研国产 CAE 这个重任交给局座，这相当于朝廷钦定了一个活佛，然后让这个活佛去给所有和尚说：老子有上面的金牌，跟着老子混有吃有穿还有 title，不跟着我就自己去化缘去吧！</p>
+
+        <p>殊不知哦，活佛是需要有本事的，人家从小就被接走接受专业化训练，不仅身世要能服众，佛法也必须精通。只幻想自己是成年版仓央嘉措，既能吃皇粮还能会情人，一旦本事不够或者不够听话的话，那最后必然是康熙的屠刀！</p>
+
+        <p>局座拿到一章项目后，同时吸取了喷气管子项目的教训，开始大刀阔斧的搞改革。软件中心原来的那些中层干部基本都是院里面的研究员之类的集中人员，硕导博导一大堆，这些老师本身还有其他工作要处理，至于 title 啥的该拿的基本拿到了，拿不到的也基本没法靠在软件中心做出的成果拿到了，所以局座开始大量提拔年轻人，和第二章提到的改革异曲同工，拿掉不奋斗的老师们，用有狼性的年轻人们顶上。</p>
+
+        <p>后面的两位重要炮灰：“金三胖”和“QQ”就是这个时候开始上位的。不过这种上位的人毕竟不是局座的嫡系，这也为后来他们的悲剧埋下了伏笔，这里按下不表。</p>
+
+        <p>局座的思路是借由一章项目，软件中心牵头和各个啪啪啪单位联合申请，软件中心出大家需要的个性化软件，然后大家自己拿回家试试能不能用在自家装备上。软件中心只管吹嘘软件技术，各家单位出具软件的使用证明，然后一起向宫里的王爷交差。至于真正怎么执行的，过于搞笑，以后会慢慢提到。</p>
+
+        <p>基于局座的这个思路，软件中心到大硬都开始调整队伍结构，菊花平台的研发人员不动，其余人员组成各个啪啪啪单位的专项小组，比如大鸟飞飞组、大鱼摆摆组、烟花冲天组等等，各组的轶事以后慢慢聊。软件中心负责核心模块拆解，大硬负责模块翻译以及组装，最后由软件中心的人带队去交付。</p>
+
+        <p>正因为这样的队伍结构，导致大硬团队常年出差，基本一年有一半多的时候都在外面，住宿标准极低，导致大家很多时候只能常年住地下室旅馆，如图一所示。同时加班文化开始兴起，很多时候吃午饭的时间都没有，如图二所示。</p>
+
+<figure>
+          <a class="zoom" href="images/06-a.jpg" title="点击看原图"><img src="images/06-a.jpg" alt="地下室旅馆"></a>
+          <figcaption><b>图 1</b>地下室旅馆。一张大床、一个晾衣架、一台架在抽屉上的笔记本——所谓出差标准，就是这个标准。</figcaption>
+        </figure>
+
+<figure>
+          <a class="zoom" href="images/06-b.jpg" title="点击看原图"><img src="images/06-b.jpg" alt="工位上的午饭"></a>
+          <figcaption><b>图 2</b>工位上的午饭。键盘比碗大，代码比饭多；人被加班加成鹿了。</figcaption>
+        </figure>
+
+        <p>为了团队的稳定性，局座不得不画一些饼，这饼是如何画的，马总又是怎么吃的，这就不得不提到第一次离职潮后的二招会议了。</p>
+
+        <p class="turn">且听下回分解。</p>
+    </div>
+
+    <div class="end"><div class="mark">※</div></div>
+
+    <nav class="pager">
+      <a href="05.html">← 第五章</a>
+      <a class="mid" href="index.html">目 录</a>
+      <span class="off">下一章 待写</span>
+    </nav>
+
+    <div class="colophon">《我与大软二三事》 · 卷 一</div>
+  </main>
+
+</div>
+</div>
+</body>
+</html>
