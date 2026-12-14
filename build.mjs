@@ -55,6 +55,10 @@ function parseChapter(file) {
       );
       continue;
     }
+    if (b.startsWith(">> ")) {
+      html.push(`        <p class="epigraph">${esc(b.slice(3).trim())}</p>`);
+      continue;
+    }
     if (b.startsWith("> ")) {
       html.push(`        <p class="turn">${esc(b.slice(2).trim())}</p>`);
       continue;
