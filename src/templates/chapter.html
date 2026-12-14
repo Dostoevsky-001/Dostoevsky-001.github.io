@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{CHAPTER_LABEL}} {{CHAPTER_TITLE}} · {{BOOK_TITLE}}</title>
+<style>
+  :root{
+    --serif: "STSong", "STSongti-SC", "Songti SC", "SimSun", Georgia, serif;
+    --kai: "STKaiti", "KaiTi", "Kaiti SC", serif;
+    --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --paper: #f7f3ea;
+    --ink: #2a2620;
+    --ink-soft: #6b6357;
+    --ink-faint: #9d9486;
+    --rule: #ded4c1;
+    --accent: #8a6a3c;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#e9e4d8;font-family:var(--serif);color:var(--ink)}
+  a{color:inherit}
+
+  .bar{position:fixed;top:0;left:0;right:0;height:2px;background:#d9d0be;z-index:30}
+  .bar i{display:block;height:100%;width:{{PROGRESS}};background:var(--accent)}
+
+  .sheet{max-width:1120px;margin:0 auto;background:var(--paper);min-height:100vh;
+    box-shadow:0 0 0 1px rgba(0,0,0,.04), 0 30px 80px rgba(60,50,30,.16)}
+  .spread{display:grid;grid-template-columns:212px minmax(0,1fr)}
+
+  .tree{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;
+    padding:60px 16px 44px;border-right:1px solid var(--rule)}
+  .tree::-webkit-scrollbar{width:4px}
+  .tree::-webkit-scrollbar-thumb{background:#d8cdb8;border-radius:2px}
+  .tree .vol{font-family:var(--kai);font-size:12.5px;letter-spacing:.28em;color:var(--ink-faint);
+    padding-left:10px;margin-bottom:16px}
+  .tree ol{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:13px}
+  .tree li{margin:1px 0}
+  .tree li a,.tree li .row{display:flex;gap:9px;padding:7px 10px;border-radius:4px;
+    text-decoration:none;color:var(--ink-soft);line-height:1.5;transition:background .15s,color .15s}
+  .tree li a:hover{background:#efe8db;color:var(--ink)}
+  .tree .n{font-variant-numeric:tabular-nums;font-size:11px;color:#b9ae99;padding-top:2px;letter-spacing:.02em}
+  .tree li.on a{background:#efe6d6;color:var(--accent);font-weight:600}
+  .tree li.on .n{color:var(--accent);opacity:.8}
+  .tree li.pending .row{color:#a89e8c}
+  .tree li.pending .n{color:#cfc6b4}
+  .tree .dash{flex:1;height:1px;margin-top:11px;
+    background:repeating-linear-gradient(to right,#ddd3c0 0 2px,transparent 2px 5px)}
+  .tree-foot{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;color:#b5ab98;
+    padding:18px 10px 0;border-top:1px solid var(--rule);margin-top:18px;line-height:1.9}
+
+  .masthead{max-width:648px;margin:0 auto;padding:64px 26px 0;text-align:center}
+  .masthead .book{font-family:var(--kai);font-size:15px;letter-spacing:.4em;color:var(--ink-soft);text-indent:.4em;
+    text-decoration:none;display:inline-block}
+  .masthead .book:hover{color:var(--accent)}
+  .masthead .orn{margin:26px auto 0;width:120px;height:1px;background:var(--rule);position:relative}
+  .masthead .orn::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-size:7px;color:var(--accent);background:var(--paper);padding:0 8px}
+  .chap-no{font-size:13px;letter-spacing:.5em;color:var(--ink-faint);margin:38px 0 14px;text-indent:.5em}
+  .chap-title{font-size:32px;font-weight:600;letter-spacing:.08em;margin:0 0 22px;line-height:1.4}
+  .chap-meta{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--ink-faint);
+    display:flex;justify-content:center;gap:14px;margin-bottom:44px}
+  .chap-meta span{position:relative}
+  .chap-meta span+span::before{content:"";position:absolute;left:-8px;top:50%;width:2px;height:2px;
+    background:var(--ink-faint);border-radius:50%;transform:translateY(-50%)}
+
+  .text{max-width:648px;margin:0 auto;padding:0 26px 40px;font-size:17.5px;line-height:2.18;
+    letter-spacing:.015em;text-align:justify}
+  .text p{margin:0 0 1.15em;text-indent:2em}
+  .text p.opening{text-indent:0}
+  .text p.opening::first-letter{float:left;font-size:3.05em;line-height:.94;padding:.08em .16em 0 0;
+    color:var(--accent);font-weight:600}
+  .text .turn{text-indent:0;text-align:right;color:var(--ink-soft);font-family:var(--kai);font-size:16.5px;
+    letter-spacing:.06em;margin-top:2em}
+
+  figure{margin:2.7em 0 1.1em}
+  figure img{width:100%;display:block;mix-blend-mode:multiply}
+  figcaption{font-family:var(--kai);font-size:14px;line-height:1.95;color:#7c7161;
+    margin-top:12px;text-align:center;letter-spacing:.03em}
+  figcaption b{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--accent);
+    letter-spacing:.12em;margin-right:8px;vertical-align:1px}
+
+  .end{max-width:648px;margin:0 auto;padding:0 26px 26px;text-align:center}
+  .end .mark{font-size:13px;color:var(--accent);letter-spacing:1em;text-indent:1em;margin:34px 0 0}
+  .pager{max-width:648px;margin:34px auto 0;padding:26px 26px 70px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:12.5px;color:var(--ink-faint)}
+  .pager a{text-decoration:none;color:var(--ink-soft);letter-spacing:.04em}
+  .pager a:hover{color:var(--accent)}
+  .pager .off{color:#c3baa8}
+  .pager .mid{font-family:var(--kai);letter-spacing:.3em;font-size:12.5px;color:var(--ink-faint);text-decoration:none}
+  .pager .mid:hover{color:var(--accent)}
+  .colophon{max-width:648px;margin:0 auto;padding:0 26px 56px;text-align:center;
+    font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:#b3a998}
+
+  @media (max-width:1000px){
+    .spread{grid-template-columns:1fr}
+    .tree{display:none}
+  }
+  @media (max-width:640px){
+    .chap-title{font-size:26px}
+    .text{font-size:16.5px;line-height:2.05}
+    .masthead{padding-top:44px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><i></i></div>
+
+<div class="sheet">
+<div class="spread">
+
+  <aside class="tree">
+    <div class="vol">{{VOL}}</div>
+    <ol>
+{{TREE}}
+    </ol>
+    <div class="tree-foot">{{TREE_FOOT}}</div>
+  </aside>
+
+  <main>
+    <header class="masthead">
+      <a class="book" href="{{BOOK_HREF}}">{{BOOK_TITLE}}</a>
+      <div class="orn"></div>
+      <div class="chap-no">{{CHAPTER_LABEL}}</div>
+      <h1 class="chap-title">{{CHAPTER_TITLE}}</h1>
+      <div class="chap-meta"><span>{{META}}</span></div>
+    </header>
+
+    <div class="text">
+{{BODY}}
+    </div>
+
+    <div class="end"><div class="mark">※</div></div>
+
+    <nav class="pager">
+      {{PREV}}
+      <a class="mid" href="{{TOC_HREF}}">目 录</a>
+      {{NEXT}}
+    </nav>
+
+    <div class="colophon">《{{BOOK_TITLE}}》 · {{VOL}}</div>
+  </main>
+
+</div>
+</div>
+</body>
+</html>
