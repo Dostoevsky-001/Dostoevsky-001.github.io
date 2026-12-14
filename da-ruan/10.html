@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 十 章 第一口毒药 · 我与大软二三事</title>
+<style>
+  :root{
+    --serif: "STSong", "STSongti-SC", "Songti SC", "SimSun", Georgia, serif;
+    --kai: "STKaiti", "KaiTi", "Kaiti SC", serif;
+    --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --paper: #f7f3ea;
+    --ink: #2a2620;
+    --ink-soft: #6b6357;
+    --ink-faint: #9d9486;
+    --rule: #ded4c1;
+    --accent: #8a6a3c;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#e9e4d8;font-family:var(--serif);color:var(--ink)}
+  a{color:inherit}
+
+  .bar{position:fixed;top:0;left:0;right:0;height:2px;background:#d9d0be;z-index:30}
+  .bar i{display:block;height:100%;width:50%;background:var(--accent)}
+
+  .sheet{max-width:1120px;margin:0 auto;background:var(--paper);min-height:100vh;
+    box-shadow:0 0 0 1px rgba(0,0,0,.04), 0 30px 80px rgba(60,50,30,.16)}
+  .spread{display:grid;grid-template-columns:212px minmax(0,1fr)}
+
+  .tree{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;
+    padding:60px 16px 44px;border-right:1px solid var(--rule)}
+  .tree::-webkit-scrollbar{width:4px}
+  .tree::-webkit-scrollbar-thumb{background:#d8cdb8;border-radius:2px}
+  .tree .vol{font-family:var(--kai);font-size:12.5px;letter-spacing:.28em;color:var(--ink-faint);
+    padding-left:10px;margin-bottom:16px}
+  .tree ol{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:13px}
+  .tree li{margin:1px 0}
+  .tree li a,.tree li .row{display:flex;gap:9px;padding:7px 10px;border-radius:4px;
+    text-decoration:none;color:var(--ink-soft);line-height:1.5;transition:background .15s,color .15s}
+  .tree li a:hover{background:#efe8db;color:var(--ink)}
+  .tree .n{font-variant-numeric:tabular-nums;font-size:11px;color:#b9ae99;padding-top:2px;letter-spacing:.02em}
+  .tree li.on a{background:#efe6d6;color:var(--accent);font-weight:600}
+  .tree li.on .n{color:var(--accent);opacity:.8}
+  .tree li.pending .row{color:#a89e8c}
+  .tree li.pending .n{color:#cfc6b4}
+  .tree .dash{flex:1;height:1px;margin-top:11px;
+    background:repeating-linear-gradient(to right,#ddd3c0 0 2px,transparent 2px 5px)}
+  .tree-foot{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;color:#b5ab98;
+    padding:18px 10px 0;border-top:1px solid var(--rule);margin-top:18px;line-height:1.9}
+
+  .masthead{max-width:648px;margin:0 auto;padding:64px 26px 0;text-align:center}
+  .masthead .book{font-family:var(--kai);font-size:15px;letter-spacing:.4em;color:var(--ink-soft);text-indent:.4em;
+    text-decoration:none;display:inline-block}
+  .masthead .book:hover{color:var(--accent)}
+  .masthead .orn{margin:26px auto 0;width:120px;height:1px;background:var(--rule);position:relative}
+  .masthead .orn::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-size:7px;color:var(--accent);background:var(--paper);padding:0 8px}
+  .chap-no{font-size:13px;letter-spacing:.5em;color:var(--ink-faint);margin:38px 0 14px;text-indent:.5em}
+  .chap-title{font-size:32px;font-weight:600;letter-spacing:.08em;margin:0 0 22px;line-height:1.4}
+  .chap-meta{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--ink-faint);
+    display:flex;justify-content:center;gap:14px;margin-bottom:44px}
+  .chap-meta span{position:relative}
+  .chap-meta span+span::before{content:"";position:absolute;left:-8px;top:50%;width:2px;height:2px;
+    background:var(--ink-faint);border-radius:50%;transform:translateY(-50%)}
+
+  .text{max-width:648px;margin:0 auto;padding:0 26px 40px;font-size:17.5px;line-height:2.18;
+    letter-spacing:.015em;text-align:justify}
+  .text p{margin:0 0 1.15em;text-indent:2em}
+  .text p.opening{text-indent:0}
+  .text p.opening::first-letter{float:left;font-size:3.05em;line-height:.94;padding:.08em .16em 0 0;
+    color:var(--accent);font-weight:600}
+  .text .turn{text-indent:0;text-align:right;color:var(--ink-soft);font-family:var(--kai);font-size:16.5px;
+    letter-spacing:.06em;margin-top:2em}
+  .text .epigraph{text-indent:0;text-align:center;font-family:var(--kai);font-size:14px;
+    color:var(--ink-faint);letter-spacing:.14em;margin:0 0 2.6em;
+    padding-bottom:1.4em;border-bottom:1px solid var(--rule)}
+
+  figure{margin:2.7em 0 1.1em}
+  figure .zoom{display:block;cursor:zoom-in}
+  figure img{width:100%;display:block;mix-blend-mode:multiply}
+  figcaption{font-family:var(--kai);font-size:14px;line-height:1.95;color:#7c7161;
+    margin-top:12px;text-align:center;letter-spacing:.03em}
+  figcaption b{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--accent);
+    letter-spacing:.12em;margin-right:8px;vertical-align:1px}
+
+  .end{max-width:648px;margin:0 auto;padding:0 26px 26px;text-align:center}
+  .end .mark{font-size:13px;color:var(--accent);letter-spacing:1em;text-indent:1em;margin:34px 0 0}
+  .pager{max-width:648px;margin:34px auto 0;padding:26px 26px 70px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:12.5px;color:var(--ink-faint)}
+  .pager a{text-decoration:none;color:var(--ink-soft);letter-spacing:.04em}
+  .pager a:hover{color:var(--accent)}
+  .pager .off{color:#c3baa8}
+  .pager .mid{font-family:var(--kai);letter-spacing:.3em;font-size:12.5px;color:var(--ink-faint);text-decoration:none}
+  .pager .mid:hover{color:var(--accent)}
+  .colophon{max-width:648px;margin:0 auto;padding:0 26px 56px;text-align:center;
+    font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:#b3a998}
+
+  @media (max-width:1000px){
+    .spread{grid-template-columns:1fr}
+    .tree{display:none}
+  }
+  @media (max-width:640px){
+    .chap-title{font-size:26px}
+    .text{font-size:16.5px;line-height:2.05}
+    .masthead{padding-top:44px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><i></i></div>
+
+<div class="sheet">
+<div class="spread">
+
+  <aside class="tree">
+    <div class="vol">卷 一</div>
+    <ol>
+      <li><a href="01.html"><span class="n">01</span>菊花平台</a></li>
+      <li><a href="02.html"><span class="n">02</span>草台班子</a></li>
+      <li><a href="03.html"><span class="n">03</span>菊花宝典</a></li>
+      <li><a href="04.html"><span class="n">04</span>群演出场</a></li>
+      <li><a href="05.html"><span class="n">05</span>白手套</a></li>
+      <li><a href="06.html"><span class="n">06</span>钦定活佛</a></li>
+      <li><a href="07.html"><span class="n">07</span>硬饭软吃</a></li>
+      <li><a href="08.html"><span class="n">08</span>始祖病毒</a></li>
+      <li><a href="09.html"><span class="n">09</span>三英论自如</a></li>
+      <li class="on"><a href="10.html"><span class="n">10</span>第一口毒药</a></li>
+      <li class="pending"><span class="row"><span class="n">11</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">12</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">13</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">14</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">15</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">16</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">17</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">18</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">19</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">20</span><span class="dash"></span></span></li>
+    </ol>
+    <div class="tree-foot">已写 10 / 20 章<br>约 7,752 字</div>
+  </aside>
+
+  <main>
+    <header class="masthead">
+      <a class="book" href="../index.html">我与大软二三事</a>
+      <div class="orn"></div>
+      <div class="chap-no">第 十 章</div>
+      <h1 class="chap-title">第一口毒药</h1>
+      <div class="chap-meta"><span>约 846 字</span><span>1 图</span></div>
+    </header>
+
+    <div class="text">
+        <p class="opening">书接上回。大硬头一回危机公关，就叫“呼啦圈事件”。</p>
+
+        <p>由来我到现在也没看明白，多方各执一词，谁都说自己那版真。能确信的只有一条：马总先前给某些小年轻许过好处，酒桌上的话是有的；后来北京那边没点头，好处就黄了。小年轻一肚子火没处撒，转手把公司里那点破事全倒在了呼啦圈平台上——贪污受贿、欺压牛马、乱搞男女关系，三大件齐活。写了谁、写了几桩，我确实不记得，准不准也没定论。现在还能翻得着，网络这东西比小本本记性还好。</p>
+
+        <p>按理说，网络吐槽嘛，风头三天就过，马总装没看见也就完了。偏赶上北京来了劲儿。局座最惜羽毛，一看“大硬”俩字挂在网上，瞬间炸毛，当场点名凯子和阿绿：去，处理小马。</p>
+
+        <p>眼尖的读者问了：凯子阿绿哪路神仙？敢这么强势？北京来的，姓赵，不多解释。</p>
+
+        <p>马总不愧是胜天半子。不躲不辩，反手以身入局，拿这事儿考起了下属的忠诚度，把腐乳、闪电、怪鸽仨人叫到跟前：你们怎么看？</p>
+
+        <p>闪电和怪鸽同一秒接的茬：“泼脏水，不用理会。”一个嫌脏，一个嫌麻烦，倒也各归各位。轮到腐乳，回答就很有意思了：“成立调查组，彻查每一个提到的问题。”</p>
+
+        <p>这话要是搁我，腐乳当场已经是死人了。你马总刚被北京盯上，他头一件事是拿放大镜照自己人，还照得又规矩又积极——小本本头回见光，见的不是马总的脸，是牛马的门。可马总果然只是胜天半子。上一个胜天半子祁厅长，下场是饮弹自尽；马总没饮弹，他在这天喝下了第一口毒药，还咂了咂嘴，觉得挺甜。</p>
+
+        <p>于是腐乳领旨，调查组挂牌，挨个走访牛马，问得比亲妈还细。挂牌不到一天，北京一纸叫停。阿绿指着腐乳的鼻子就骂：“你有这个权力来调查吗？谁给你的权力？”骂的是腐乳，谁听谁心知肚明——那牌子是谁点头挂的，屋里没一个人抬头。</p>
+
+        <p>最后还是局座出面收的口。他给大硬挂靠的那家北京大单位（不妨叫它大大硬）的领导递了句话：小马这个人交给你们，是杀是剐，给我一个交代。</p>
+
+<figure>
+          <a class="zoom" href="images/10-a.jpg" title="点击看原图"><img src="images/10-a.jpg" alt="北京应物会议中心"></a>
+          <figcaption><b>图 1</b>北京应物会议中心。局座那句话就是在这种楼里递进去的；回头谈价钱，也在这种楼里。</figcaption>
+        </figure>
+
+        <p>精彩的下半段这就来了。大大硬的领导转头私下找了马总，把局座的话原样学了一遍，一摊手：瞧，处置权其实在我们手里。可我们也不白拿——大硬挂在我们大大硬名下，经营风险是我们扛，指挥权却攥在北京乐坊。马总，要不要匀出部分指挥权，好好听我们的话，团队还是你的，换你的人身安全？当然，荣华富贵也是有的。</p>
+
+        <p>从“彻查”到“叫停”，从局座甩锅到大大硬开价，一条贪污也没查，倒是查清了指挥权在谁手里、能切几刀。</p>
+
+        <p>这下轮到马总伤脑筋了。</p>
+
+        <p class="turn">欲知后事如何，且听下回分解。</p>
+    </div>
+
+    <div class="end"><div class="mark">※</div></div>
+
+    <nav class="pager">
+      <a href="09.html">← 第九章</a>
+      <a class="mid" href="index.html">目 录</a>
+      <span class="off">下一章 待写</span>
+    </nav>
+
+    <div class="colophon">《我与大软二三事》 · 卷 一</div>
+  </main>
+
+</div>
+</div>
+</body>
+</html>
