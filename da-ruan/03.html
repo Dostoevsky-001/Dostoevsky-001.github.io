@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 三 章 武林秘籍 · 我与大软二三事</title>
+<style>
+  :root{
+    --serif: "STSong", "STSongti-SC", "Songti SC", "SimSun", Georgia, serif;
+    --kai: "STKaiti", "KaiTi", "Kaiti SC", serif;
+    --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --paper: #f7f3ea;
+    --ink: #2a2620;
+    --ink-soft: #6b6357;
+    --ink-faint: #9d9486;
+    --rule: #ded4c1;
+    --accent: #8a6a3c;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#e9e4d8;font-family:var(--serif);color:var(--ink)}
+  a{color:inherit}
+
+  .bar{position:fixed;top:0;left:0;right:0;height:2px;background:#d9d0be;z-index:30}
+  .bar i{display:block;height:100%;width:15%;background:var(--accent)}
+
+  .sheet{max-width:1120px;margin:0 auto;background:var(--paper);min-height:100vh;
+    box-shadow:0 0 0 1px rgba(0,0,0,.04), 0 30px 80px rgba(60,50,30,.16)}
+  .spread{display:grid;grid-template-columns:212px minmax(0,1fr)}
+
+  .tree{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;
+    padding:60px 16px 44px;border-right:1px solid var(--rule)}
+  .tree::-webkit-scrollbar{width:4px}
+  .tree::-webkit-scrollbar-thumb{background:#d8cdb8;border-radius:2px}
+  .tree .vol{font-family:var(--kai);font-size:12.5px;letter-spacing:.28em;color:var(--ink-faint);
+    padding-left:10px;margin-bottom:16px}
+  .tree ol{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:13px}
+  .tree li{margin:1px 0}
+  .tree li a,.tree li .row{display:flex;gap:9px;padding:7px 10px;border-radius:4px;
+    text-decoration:none;color:var(--ink-soft);line-height:1.5;transition:background .15s,color .15s}
+  .tree li a:hover{background:#efe8db;color:var(--ink)}
+  .tree .n{font-variant-numeric:tabular-nums;font-size:11px;color:#b9ae99;padding-top:2px;letter-spacing:.02em}
+  .tree li.on a{background:#efe6d6;color:var(--accent);font-weight:600}
+  .tree li.on .n{color:var(--accent);opacity:.8}
+  .tree li.pending .row{color:#a89e8c}
+  .tree li.pending .n{color:#cfc6b4}
+  .tree .dash{flex:1;height:1px;margin-top:11px;
+    background:repeating-linear-gradient(to right,#ddd3c0 0 2px,transparent 2px 5px)}
+  .tree-foot{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;color:#b5ab98;
+    padding:18px 10px 0;border-top:1px solid var(--rule);margin-top:18px;line-height:1.9}
+
+  .masthead{max-width:648px;margin:0 auto;padding:64px 26px 0;text-align:center}
+  .masthead .book{font-family:var(--kai);font-size:15px;letter-spacing:.4em;color:var(--ink-soft);text-indent:.4em;
+    text-decoration:none;display:inline-block}
+  .masthead .book:hover{color:var(--accent)}
+  .masthead .orn{margin:26px auto 0;width:120px;height:1px;background:var(--rule);position:relative}
+  .masthead .orn::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-size:7px;color:var(--accent);background:var(--paper);padding:0 8px}
+  .chap-no{font-size:13px;letter-spacing:.5em;color:var(--ink-faint);margin:38px 0 14px;text-indent:.5em}
+  .chap-title{font-size:32px;font-weight:600;letter-spacing:.08em;margin:0 0 22px;line-height:1.4}
+  .chap-meta{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--ink-faint);
+    display:flex;justify-content:center;gap:14px;margin-bottom:44px}
+  .chap-meta span{position:relative}
+  .chap-meta span+span::before{content:"";position:absolute;left:-8px;top:50%;width:2px;height:2px;
+    background:var(--ink-faint);border-radius:50%;transform:translateY(-50%)}
+
+  .text{max-width:648px;margin:0 auto;padding:0 26px 40px;font-size:17.5px;line-height:2.18;
+    letter-spacing:.015em;text-align:justify}
+  .text p{margin:0 0 1.15em;text-indent:2em}
+  .text p.opening{text-indent:0}
+  .text p.opening::first-letter{float:left;font-size:3.05em;line-height:.94;padding:.08em .16em 0 0;
+    color:var(--accent);font-weight:600}
+  .text .turn{text-indent:0;text-align:right;color:var(--ink-soft);font-family:var(--kai);font-size:16.5px;
+    letter-spacing:.06em;margin-top:2em}
+
+  figure{margin:2.7em 0 1.1em}
+  figure img{width:100%;display:block;mix-blend-mode:multiply}
+  figcaption{font-family:var(--kai);font-size:14px;line-height:1.95;color:#7c7161;
+    margin-top:12px;text-align:center;letter-spacing:.03em}
+  figcaption b{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--accent);
+    letter-spacing:.12em;margin-right:8px;vertical-align:1px}
+
+  .end{max-width:648px;margin:0 auto;padding:0 26px 26px;text-align:center}
+  .end .mark{font-size:13px;color:var(--accent);letter-spacing:1em;text-indent:1em;margin:34px 0 0}
+  .pager{max-width:648px;margin:34px auto 0;padding:26px 26px 70px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:12.5px;color:var(--ink-faint)}
+  .pager a{text-decoration:none;color:var(--ink-soft);letter-spacing:.04em}
+  .pager a:hover{color:var(--accent)}
+  .pager .off{color:#c3baa8}
+  .pager .mid{font-family:var(--kai);letter-spacing:.3em;font-size:12.5px;color:var(--ink-faint);text-decoration:none}
+  .pager .mid:hover{color:var(--accent)}
+  .colophon{max-width:648px;margin:0 auto;padding:0 26px 56px;text-align:center;
+    font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:#b3a998}
+
+  @media (max-width:1000px){
+    .spread{grid-template-columns:1fr}
+    .tree{display:none}
+  }
+  @media (max-width:640px){
+    .chap-title{font-size:26px}
+    .text{font-size:16.5px;line-height:2.05}
+    .masthead{padding-top:44px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><i></i></div>
+
+<div class="sheet">
+<div class="spread">
+
+  <aside class="tree">
+    <div class="vol">卷 一</div>
+    <ol>
+      <li><a href="01.html"><span class="n">01</span>菊花平台</a></li>
+      <li><a href="02.html"><span class="n">02</span>草台班子</a></li>
+      <li class="on"><a href="03.html"><span class="n">03</span>武林秘籍</a></li>
+      <li class="pending"><span class="row"><span class="n">04</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">05</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">06</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">07</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">08</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">09</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">10</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">11</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">12</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">13</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">14</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">15</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">16</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">17</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">18</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">19</span><span class="dash"></span></span></li>
+      <li class="pending"><span class="row"><span class="n">20</span><span class="dash"></span></span></li>
+    </ol>
+    <div class="tree-foot">已写 3 / 20 章<br>约 2,096 字</div>
+  </aside>
+
+  <main>
+    <header class="masthead">
+      <a class="book" href="../index.html">我与大软二三事</a>
+      <div class="orn"></div>
+      <div class="chap-no">第 三 章</div>
+      <h1 class="chap-title">武林秘籍</h1>
+      <div class="chap-meta"><span>约 856 字</span><span>1 图</span><span>2026-12-14</span></div>
+    </header>
+
+    <div class="text">
+        <p class="opening">书接上回，一心想当院士的局座准备在软件中心大搞特搞的时候，局座的人找到了想做出一番事业的马总。马总二话不说直接到北京参与大软建设的筹备工作中。</p>
+
+        <p>2017 年左右，大软的前身“大硬”建立，因为软件中心是非法人单位，“大硬”挂靠在二踢脚院里的某个法人单位下。至于大软和大硬的关系，以后再讲，现在就单纯的理解为同一个团队的不同时期称呼。</p>
+
+        <p>大硬建立后，没啥兵力，也没啥战斗力，工作模式为纯人力外包，比如软件中心发任务书，定义好输入输出，大硬做代码实现，模块种类也基本集中在结构有限元中的各种单元算法这类不需要动脑子的模块。</p>
+
+        <p>这个时候的软件中心非常虚弱，没有项目，属于还在消化 LLNL 实验室框架的阶段，基本就是自嗨，每年的年底汇报基本就是各部门吹嘘自己的算法进步（抄袭）了多少倍，实际问题一个没解决，这事儿还被局座和“庄稼地”狠批，说他们闭门造车。</p>
+
+        <p>就在大家以为日子这么平平淡淡过下去的时候，局座不甘寂寞、上下运作，加上外部环境变化如美国人断供 CAE 软件等事件的出现，软件中心找到了另一个也很虚弱的单位——中国喷气管子研究院。两个难兄难弟联合申请国家项目，一个美其名曰用国产软件替代进口软件完成自主可控设计，一个美其名曰纯国产自研软件自主可控研发。一个偷东西，一个销赃，一起搞国家经费，真有意思。</p>
+
+<figure>
+          <img src="images/03-a.jpg" alt="喷气管子研究院的窗景">
+          <figcaption><b>图 1</b>喷气管子研究院的窗景。管子从头顶上来回地过，一天好几趟——这单位名字真不是白叫的。</figcaption>
+        </figure>
+
+        <p>项目执行期间，软件中心的专家们由“庄稼地”带队，全员闭门造车，各个研发团队的负责人基本不参与喷气管子研究院的需求对接会议，遇到已有模块就说能做，遇到听不懂的（可能也有）的模块就是这个是“个性化需求”，现阶段不做。导致项目推进缓慢且漏洞百出。</p>
+
+        <p>喷气管子研究院的同僚们也真的对得起“喷气管子”这四个字，大部分都是大喷子，对研发人员态度还好，对软件中心所谓的专家绝对不含糊，张口就喷，庄稼地和他的狗腿子“金三胖”被喷的连续破防，“金三胖”哭诉：“他们至于么？啊？至于么？”，非常搞笑。这个金三胖将会是终结马总的刽子手，当然这是后话，以后慢慢会聊到。</p>
+
+        <p>整个喷气管子项目本质上就是软件中心第一次正式走出来看看外面的世界，自认为偷到了一本武林秘籍且修炼了一小部分，就能打的过 ANSYS，NASTRAN，COMSOL 之类的大佬了。遇到秘籍里有的就做，遇到秘籍里没有的就找借口拒绝。这样的项目态度注定了项目的结局有多难看。</p>
+
+        <p>至于马总的大硬团队这个阶段如何发展，又是如何参与项目？局座如何忽悠马总做事？</p>
+
+        <p class="turn">且听下回会分解。</p>
+    </div>
+
+    <div class="end"><div class="mark">※</div></div>
+
+    <nav class="pager">
+      <a href="02.html">← 第二章</a>
+      <a class="mid" href="index.html">目 录</a>
+      <span class="off">下一章 待写</span>
+    </nav>
+
+    <div class="colophon">《我与大软二三事》 · 卷 一</div>
+  </main>
+
+</div>
+</div>
+</body>
+</html>
